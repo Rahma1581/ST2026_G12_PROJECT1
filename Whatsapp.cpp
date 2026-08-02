@@ -354,7 +354,59 @@ public:
 
     void createGroup()
     {
-        // TODO: Implement group creation
+        string groupName;
+        cout << "Enter group name: ";
+        cin.ignore();
+        getline(cin, groupName);
+
+        if (groupName.empty())
+        {
+            cout << "Error: Group name can not be empty!";
+            return;
+        }
+
+        vector<string> groupParticipants;
+        string currentUser = getCurrentUsername();
+        groupParticipants.push_back(currentUser);
+
+        cout << "Enter participant usernames one by one (Please type 'done' to finish): \n";
+        while (true)
+        {
+            string participantName;
+            cin >> participantName;
+
+            if (participantName == "done")
+            {
+                break;
+            }
+
+            if (participantName == getCurrentUsername())
+            {
+                cout << "You are already in the group as the creator.\n";
+                continue;
+            }
+
+            if (findUserIndex(participantName) != -1)
+            {
+                groupParticipants.push_back(participantName);
+                cout << "' " << participantName << " ' has been added to the group.\n";
+            }
+            else
+            {
+                cout << "Error: ' " << participantName << " ' not found! Try again.\n";
+            }
+        }
+
+        if (groupParticipants.size() < 2)
+        {
+            cout << "Error: A group requires at least 2 participants\n";
+            return;
+        }
+
+        Chat *newGroup = new GroupChat(groupParticipants, groupName, currentUser);
+        chats.push_back(newGroup);
+
+        cout << "Group ' " << groupName << " ' created successfully.\n";
     }
 
     void viewChats() const
