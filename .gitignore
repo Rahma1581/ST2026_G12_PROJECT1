@@ -67,3 +67,7 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# SRS Files
+*.pdf
+Watts_app_goals.txt
