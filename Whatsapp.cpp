@@ -416,7 +416,17 @@ public:
 
     void logout()
     {
-        // TODO: Implement logout
+        if (currentUserIndex != -1)
+        {
+            users[currentUserIndex].updateLastSeen();
+            currentUserIndex = -1;
+
+            cout << "Logged out successfully.\n";
+        }
+        else
+        {
+            cout << "Error: You are already logged out.\n";
+        }
     }
 
     void run()
