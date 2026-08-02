@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <ctime>
+#include<fstream>
 using namespace std;
 
 // ========================
@@ -140,36 +141,59 @@ protected:
     vector<string> participants;
     vector<Message> messages;
     string chatName;
-    
+
 public:
     Chat() {
-        // TODO: Implement default constructor
+        chatName = "";
+
     }
-    
+
     Chat(vector<string> users, string name) {
-        // TODO: Implement parameterized constructor
+        participants = users;
+        chatName = name;
     }
-    
+
     void addMessage(const Message& msg) {
-        // TODO: Implement message addition
+        messages.push_back(msg);
     }
-    
+
     bool deleteMessage(int index, const string& username) {
-        // TODO: Implement message deletion
+        if (index < 0 || index >= messages.size()) {
+            return false;
+        }
+
+        if (messages[index].getSender() == username) {
+            messages.erase(messages.begin() + index);
+            return true;
+        }
         return false;
     }
-    
+
     virtual void displayChat() const {
-        // TODO: Implement chat display
+        for (const auto& msg : messages) {
+            msg.display();
+        }
     }
-    
+
     vector<Message> searchMessages(string keyword) const {
-        // TODO: Implement message search
-        return {};
+        vector<Message> results;
+        for (const auto& msg : messages) {
+            if (msg.getContent().find(keyword) != string::npos) {
+                results.push_back(msg);
+            }
+        }
+        return results;
     }
-    
+
     void exportToFile(const string& filename) const {
-        // TODO: Implement export to file
+        ofstream outFile(filename);
+        if (!outFile.is_open()) return;
+
+        outFile << "Chat: " << chatName << "\n";
+        for (const auto& msg : messages) {
+            outFile << msg.getSender() << ": " << msg.getContent() << "\n";
+        }
+        outFile.close();
     }
 };
 
