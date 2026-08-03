@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <ctime>
+#include<fstream>
 using namespace std;
 
 // ========================
@@ -224,41 +225,57 @@ protected:
     string chatName;
 
 public:
-    Chat()
-    {
-        // TODO: Implement default constructor
+    Chat() {
+        chatName = "";
+
     }
 
-    Chat(vector<string> users, string name)
-    {
-        // TODO: Implement parameterized constructor
+    Chat(vector<string> users, string name) {
+        participants = users;
+        chatName = name;
     }
 
-    void addMessage(const Message &msg)
-    {
-        // TODO: Implement message addition
+    void addMessage(const Message& msg) {
+        messages.push_back(msg);
     }
 
-    bool deleteMessage(int index, const string &username)
-    {
-        // TODO: Implement message deletion
+    bool deleteMessage(int index, const string& username) {
+        if (index < 0 || index >= messages.size()) {
+            return false;
+        }
+
+        if (messages[index].getSender() == username) {
+            messages.erase(messages.begin() + index);
+            return true;
+        }
         return false;
     }
 
-    virtual void displayChat() const
-    {
-        // TODO: Implement chat display
+    virtual void displayChat() const {
+        for (const auto& msg : messages) {
+            msg.display();
+        }
     }
 
-    vector<Message> searchMessages(string keyword) const
-    {
-        // TODO: Implement message search
-        return {};
+    vector<Message> searchMessages(string keyword) const {
+        vector<Message> results;
+        for (const auto& msg : messages) {
+            if (msg.getContent().find(keyword) != string::npos) {
+                results.push_back(msg);
+            }
+        }
+        return results;
     }
 
-    void exportToFile(const string &filename) const
-    {
-        // TODO: Implement export to file
+    void exportToFile(const string& filename) const {
+        ofstream outFile(filename);
+        if (!outFile.is_open()) return;
+
+        outFile << "Chat: " << chatName << "\n";
+        for (const auto& msg : messages) {
+            outFile << msg.getSender() << ": " << msg.getContent() << "\n";
+        }
+        outFile.close();
     }
 };
 
