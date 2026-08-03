@@ -250,29 +250,86 @@ private:
     int currentUserIndex;
     
     int findUserIndex(string username) const {
-        // TODO: Implement user search
+        for (int i = 0; i < static_cast<int>(users.size()); i++) {
+            if (users[i].getUsername() == username) {
+                return i;
+            }
+        }
+
         return -1;
     }
     
     bool isLoggedIn() const {
-        // TODO: Implement login check
-        return false;
+        return currentUserIndex >= 0 &&
+               currentUserIndex < static_cast<int>(users.size());
     }
     
     string getCurrentUsername() const {
-        // TODO: Implement get current user
-        return "";
+        if (!isLoggedIn()) {
+            return "";
+        }
+
+        return users[currentUserIndex].getUsername();
     }
     
 public:
     WhatsApp() : currentUserIndex(-1) {}
     
     void signUp() {
-        // TODO: Implement user registration
+        string username;
+        string password;
+        string phoneNumber;
+
+        cout << "\nEnter username: ";
+        cin >> username;
+
+        if (findUserIndex(username) != -1) {
+            cout << "Username already exists.\n";
+            return;
+        }
+
+        cout << "Enter password: ";
+        cin >> password;
+
+        cout << "Enter phone number: ";
+        cin >> phoneNumber;
+
+        if (password.empty() || phoneNumber.empty()) {
+            cout << "Password and phone number cannot be empty.\n";
+            return;
+        }
+
+        users.emplace_back(username, password, phoneNumber);
+        cout << "Account created successfully.\n";
     }
     
     void login() {
-        // TODO: Implement user login
+        string username;
+        string password;
+
+        cout << "\nEnter username: ";
+        cin >> username;
+
+        int userIndex = findUserIndex(username);
+
+        if (userIndex == -1) {
+            cout << "Username not found.\n";
+            return;
+        }
+
+        cout << "Enter password: ";
+        cin >> password;
+
+        if (!users[userIndex].checkPassword(password)) {
+            cout << "Incorrect password.\n";
+            return;
+        }
+
+        currentUserIndex = userIndex;
+        users[currentUserIndex].updateLastSeen();
+
+        cout << "Login successful. Welcome, "
+             << getCurrentUsername() << ".\n";
     }
     
     void startPrivateChat() {
