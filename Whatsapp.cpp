@@ -128,7 +128,7 @@ public:
     Message *getReplyTo() const
     {
         // TODO: Implement getter
-        return nullptr;
+        return NULL;
     }
 
     void setStatus(string newStatus)
@@ -176,6 +176,17 @@ public:
     Chat(vector<string> users, string name)
     {
         // TODO: Implement parameterized constructor
+    }
+
+    // Function added to use oarticipants in WhatsApp class
+    bool isParticipant(string username) const
+    {
+        for (size_t i = 0; i < participants.size(); i++)
+        {
+            if (participants[i] == username)
+                return true;
+        }
+        return false;
     }
 
     void addMessage(const Message &msg)
@@ -413,53 +424,27 @@ public:
     {
         if (chats.empty())
         {
-            cout << "No active chats found in the system.\n";
+            cout << "No chats available in the system.\n";
             return;
         }
 
         string currentUser = getCurrentUsername();
-        bool isFound = false;
+        bool foundAny = false;
 
         cout << "\n=== Your Chats ===\n";
 
         for (size_t i = 0; i < chats.size(); i++)
         {
-            bool inChat = false;
-
-            GroupChat *group = dynamic_cast<GroupChat *>(chats[i]);
-            if (group != NULL)
-            {
-                if (group->isParticipant(currentUser))
-                {
-                    inChat = true;
-                }
-            }
-            else
-            {
-                PrivateChat *priv = dynamic_cast<PrivateChat *>(chats[i]);
-                if (priv != NULL)
-                {
-                    for (size_t j = 0; j < priv->participants.size(); j++)
-                    {
-                        if (priv->participants[j] == currentUser)
-                        {
-                            inChat = true;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (inChat)
+            if (chats[i]->isParticipant(currentUser))
             {
                 cout << "Chat ID [" << i << "]:\n";
                 chats[i]->displayChat();
+
                 cout << "------------------------\n";
-                isFound = true;
+                foundAny = true;
             }
         }
-
-        if (!isFound)
+        if (!foundAny)
         {
             cout << "You are not a participant in any chats yet.\n";
         }
