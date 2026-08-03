@@ -20,61 +20,74 @@ public:
     User()
     {
         // TODO: Implement default constructor
+        username = "";
+        password = "";
+        phoneNumber = "";
+        status = "offline";
+        lastSeen = "";
+
     }
 
-    User(string uname, string pwd, string phone)
-    {
+    User(string uname, string pwd, string phone) {
         // TODO: Implement parameterized constructor
+       username = uname ;
+       password = pwd ; 
+       phoneNumber = phone ;
+       status = "offline";
+       updateLastSeen();
     }
 
-    string getUsername() const
-    {
+    string getUsername() const {
         // TODO: Implement getter
-        return "";
+        return username;
     }
 
-    string getPhoneNumber() const
-    {
+    string getPhoneNumber() const {
         // TODO: Implement getter
-        return "";
+        return phoneNumber;
     }
 
-    string getStatus() const
-    {
+    string getStatus() const {
         // TODO: Implement getter
-        return "";
+        return status;
     }
 
-    string getLastSeen() const
-    {
+    string getLastSeen() const {
         // TODO: Implement getter
-        return "";
+        return lastSeen;
     }
 
-    void setStatus(string newStatus)
-    {
+    void setStatus(string newStatus) {
         // TODO: Implement setter
+        status = newStatus;
     }
 
-    void setPhoneNumber(string phone)
-    {
+    void setPhoneNumber(string phone) {
         // TODO: Implement setter
+        phoneNumber = phone;
     }
 
-    void updateLastSeen()
-    {
+    void updateLastSeen() {
         // TODO: Implement last seen update
+         time_t timestamp;
+         time(&timestamp);                       // fill timestamp with current calendar time
+         struct tm *timeInfo = localtime(&timestamp); // localtime takes time_t*
+         char buffer[80];
+         strftime(buffer , sizeof(buffer) , "%H:%M", timeInfo );
+         lastSeen = buffer ; //assign the formated string 
+
     }
 
-    bool checkPassword(string pwd) const
-    {
+    bool checkPassword(string pwd) const {
         // TODO: Implement password check
-        return false;
+        return pwd == password ;
+          
+       
     }
 
-    void changePassword(string newPwd)
-    {
+    void changePassword(string newPwd) {
         // TODO: Implement password change
+        password = newPwd ;
     }
 };
 
@@ -88,72 +101,115 @@ private:
     string content;
     string timestamp;
     string status;
-    Message *replyTo;
+    Message* replyTo;
 
 public:
     Message()
     {
         // TODO: Implement default constructor
+        sender = "";
+        content = "";
+        timestamp = "";
+        status = "Unsent";
+        replyTo = nullptr;
     }
 
-    Message(string sndr, string cntnt)
-    {
+    Message(string sndr, string cntnt) {
         // TODO: Implement parameterized constructor
+        sender = sndr ;
+        content = cntnt;
+        status = "Sent";
+        replyTo = nullptr;
+        updateTimestamp();
+    
     }
 
-    string getContent() const
-    {
+    string getContent() const {
         // TODO: Implement getter
-        return "";
+        return content ;
     }
 
-    string getSender() const
-    {
+    string getSender() const {
         // TODO: Implement getter
-        return "";
+        return sender;
     }
 
-    string getTimestamp() const
-    {
+    string getTimestamp() const {
         // TODO: Implement getter
-        return "";
+        return timestamp;
     }
 
-    string getStatus() const
-    {
+    string getStatus() const {
         // TODO: Implement getter
-        return "";
+        return status;
     }
 
-    Message *getReplyTo() const
-    {
+    Message* getReplyTo() const {
         // TODO: Implement getter
-        return nullptr;
+        return replyTo;
     }
 
-    void setStatus(string newStatus)
-    {
+    void setStatus(string newStatus) {
         // TODO: Implement setter
+        status = newStatus;
     }
 
-    void setReplyTo(Message *msg)
-    {
+    void setReplyTo(Message* msg) {
         // TODO: Implement setter
+        replyTo = msg ;
     }
 
-    void updateTimestamp()
-    {
+    void updateTimestamp() {
         // TODO: Implement timestamp update
+        time_t Stimestamp;
+        time(&Stimestamp);    
+        char buffer[80];
+        struct tm* timeInfo = localtime(&Stimestamp); 
+        strftime(buffer, sizeof(buffer), "%H:%M" , timeInfo);
+        timestamp = buffer ;
     }
 
-    void display() const
-    {
+    void display() const {
         // TODO: Implement message display
+        cout << "\n------------------------------------------------\n";
+        cout << "sender: " << sender << endl;
+        cout << "content: " << content <<endl;
+        cout << "status: " << status <<endl;
+        cout << "TimeStamp: " << timestamp << endl;
+        if(replyTo != nullptr){
+            cout <<"reply to: " << replyTo ->getSender() << 
+            " -> " << replyTo ->getContent() << endl;
+
+        }
+        
+            cout << "message: " << content << endl;
+            cout << "\n----------------------------------------------\n";
     }
 
-    void addEmoji(string emojiCode)
-    {
+    void addEmoji(string emojiCode) {
         // TODO: Implement emoji support
+        if(emojiCode == ":)"){
+           content += " 😊";
+        }
+
+        else if(emojiCode == ":("){
+            content += " 😞";
+        }
+
+        else if(emojiCode == ":D"){
+            content += " 😃";
+        }
+
+        else if(emojiCode == "<3"){
+            content += " ❤";
+        }
+
+        else if(emojiCode == "thumbsUp"){
+            content += " 👍";
+        }
+
+        else
+        cout << "invalid emoji\n" ;
     }
 };
 
