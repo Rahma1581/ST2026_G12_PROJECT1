@@ -246,7 +246,7 @@ public:
 
     void addMessage(const Message& msg)
     {
-        message.push_back(msg);
+        messages.push_back(msg);
     }
 
     bool deleteMessage(int index, const string& username) {
