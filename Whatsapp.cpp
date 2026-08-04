@@ -1,4 +1,4 @@
-#include <iostream>
+﻿#include <iostream>
 #include <vector>
 #include <string>
 #include <ctime>
@@ -347,27 +347,139 @@ public:
     void logout() {
         // TODO: Implement logout
     }
+
     
-    void run() {
-        while (true) {
-            if (!isLoggedIn()) {
+ bool sendMessage(Chat *chat, string content)
+    {
+        if (!isLoggedIn())
+        {
+            cout << "Make sure you login first" << endl;
+            return false;
+        }
+
+        if (chat == NULL)
+        {
+            cout << "Invalid chat" << endl;
+            return false;
+        }
+
+        if (content == "")
+        {
+            cout << "Message cannot be empty" << endl;
+            return false;
+        }
+
+        string currentUsername = getCurrentUsername();
+
+        if (!chat->isParticipant(currentUsername))
+        {
+            cout << "Error: You are not a participant in this chat." << endl;
+            return false;
+        }
+
+        Message message(currentUsername, content);
+
+        chat->addMessage(message);
+
+        cout << "Message sent successfully." << endl;
+
+        return true;
+    }
+
+    void sendMessageMenu()
+    {
+       
+        bool foundChat = false;
+
+        string currentUsername = getCurrentUsername();
+
+        cout << "\n=== Your Available Chats ===\n";
+
+        
+        for (size_t i = 0; i < chats.size(); i++)
+        {
+            if (chats[i]->isParticipant(currentUsername))
+            {
+                cout << "Chat ID [" << i << "]" << endl;
+                foundChat = true;
+            }
+        }
+
+        if (!foundChat)
+        {
+            cout << "You are not a participant in any chat." << endl;
+            return;
+        }
+
+        int chatIndex;
+        cout << "Enter chat ID: ";
+        cin >> chatIndex;
+
+        
+        if (chatIndex < 0 ||
+            chatIndex >= static_cast<int>(chats.size()))
+        {
+            cout << "Invalid chat ID." << endl;
+            return;
+        }
+
+      
+        if (!chats[chatIndex]->isParticipant(currentUsername))
+        {
+            cout << "You are not a participant in this chat." << endl;
+            return;
+        }
+
+      
+        cin.ignore();
+
+        string content;
+        cout << "Enter your message: ";
+        getline(cin, content);
+
+        
+        sendMessage(chats[chatIndex], content);
+    }
+
+
+    void run()
+    {
+        while (true)
+        {
+            if (!isLoggedIn())
+            {
                 cout << "\n1. Login\n2. Sign Up\n3. Exit\nChoice: ";
                 int choice;
                 cin >> choice;
-                
-                if (choice == 1) login();
-                else if (choice == 2) signUp();
-                else if (choice == 3) break;
+
+                if (choice == 1)
+                    login();
+                else if (choice == 2)
+                    signUp();
+                else if (choice == 3)
+                    break;
             }
-            else {
-                cout << "\n1. Start Private Chat\n2. Create Group\n3. View Chats\n4. Logout\nChoice: ";
+            else
+            {
+                 cout << "\n1. Start Private Chat"
+                     << "\n2. Create Group"
+                     << "\n3. View Chats"
+                     << "\n4. Send Message"
+                     << "\n5. Logout"
+                     << "\nChoice: ";
                 int choice;
                 cin >> choice;
-                
-                if (choice == 1) startPrivateChat();
-                else if (choice == 2) createGroup();
-                else if (choice == 3) viewChats();
-                else if (choice == 4) logout();
+
+                if (choice == 1)
+                    startPrivateChat();
+                else if (choice == 2)
+                    createGroup();
+                else if (choice == 3)
+                    viewChats();
+                else if (choice == 4)
+                    sendMessageMenu();
+                else if (choice == 5)
+                    logout();
             }
         }
     }
