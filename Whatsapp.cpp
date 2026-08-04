@@ -2,320 +2,196 @@
 #include <vector>
 #include <string>
 #include <ctime>
-#include<fstream>
 using namespace std;
 
 // ========================
 //       USER CLASS
 // ========================
-class User
-{
+class User {
 private:
     string username;
     string password;
     string phoneNumber;
     string status;
     string lastSeen;
-
+    
 public:
-    User()
-    {
-        
-        username = "";
-        password = "";
-        phoneNumber = "";
-        status = "offline";
-        lastSeen = "Never";
-
+    User() {
+        // TODO: Implement default constructor
     }
-
+    
     User(string uname, string pwd, string phone) {
-   
-        username = uname;
-        password = pwd;
-        phoneNumber = phone;
-        status = "offline";
-        lastSeen = "Never";
+        // TODO: Implement parameterized constructor
     }
-
+    
     string getUsername() const {
-       
-        return username;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     string getPhoneNumber() const {
-       
-        return phoneNumber;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     string getStatus() const {
-        
-        return status;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     string getLastSeen() const {
-       
-        return lastSeen;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     void setStatus(string newStatus) {
-      
-        status = newStatus;
+        // TODO: Implement setter
     }
-
+    
     void setPhoneNumber(string phone) {
-        
-        phoneNumber = phone;
+        // TODO: Implement setter
     }
-
+    
     void updateLastSeen() {
-       
-        time_t timestamp;
-        time(&timestamp);                       
-        struct tm* timeInfo = localtime(&timestamp); 
-        char buffer[80];
-        strftime(buffer, sizeof(buffer), "%H:%M", timeInfo);
-        lastSeen = buffer;
-
+        // TODO: Implement last seen update
     }
-
+    
     bool checkPassword(string pwd) const {
-      
-        return pwd == password;
+        // TODO: Implement password check
+        return false;
     }
-
+    
     void changePassword(string newPwd) {
-        password = newPwd;
+        // TODO: Implement password change
     }
 };
 
 // ========================
 //      MESSAGE CLASS
 // ========================
-class Message
-{
+class Message {
 private:
     string sender;
     string content;
     string timestamp;
     string status;
     Message* replyTo;
-
+    
 public:
-    Message()
-    {
-   
-        sender = "";
-        content = "";
-        status = "Unsent";
-        replyTo = nullptr;
-        timestamp = "";
+    Message() {
+        // TODO: Implement default constructor
     }
-
+    
     Message(string sndr, string cntnt) {
-      
-        sender = sndr;
-        content = cntnt;
-        status = "Sent";
-        replyTo = nullptr;
-        updateTimestamp();
-
+        // TODO: Implement parameterized constructor
     }
-
+    
     string getContent() const {
-        
-        return content;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     string getSender() const {
-        
-        return sender;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     string getTimestamp() const {
-        
-        return timestamp;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     string getStatus() const {
-        
-        return status;
+        // TODO: Implement getter
+        return "";
     }
-
+    
     Message* getReplyTo() const {
-        
-        return replyTo;
+        // TODO: Implement getter
+        return nullptr;
     }
-
+    
     void setStatus(string newStatus) {
-       
-        status = newStatus;
+        // TODO: Implement setter
     }
-
+    
     void setReplyTo(Message* msg) {
-    if (msg != nullptr && msg != this) {
-        replyTo = msg;
+        // TODO: Implement setter
     }
-
-    } 
-
+    
     void updateTimestamp() {
-       
-        time_t Stimestamp;
-        time(&Stimestamp);
-        char buffer[80];
-        struct tm* timeInfo = localtime(&Stimestamp);
-        strftime(buffer, sizeof(buffer), "%H:%M", timeInfo);
-        timestamp = buffer;
+        // TODO: Implement timestamp update
     }
-
+    
     void display() const {
-        
-        cout << "\n------------------------------------------------\n";
-        cout << "sender: " << sender << endl;
-        cout << "content: " << content << endl;
-        cout << "status: " << status << endl;
-        cout << "TimeStamp: " << timestamp << endl;
-            if (replyTo != nullptr) {
-    cout << "Reply To:\n";
-    cout << "  " << replyTo->getSender()
-         << ": " << replyTo->getContent() << endl;
-        }
-        cout << "\n----------------------------------------------\n";
+        // TODO: Implement message display
     }
-
+    
     void addEmoji(string emojiCode) {
-        if (emojiCode == ":)") {
-            content += " 😊";
-        }
-
-        else if (emojiCode == ":(") {
-            content += " 😞";
-        }
-
-        else if (emojiCode == ":D") {
-            content += " 😃";
-        }
-
-        else if (emojiCode == "<3") {
-            content += " ❤";
-        }
-
-        else if (emojiCode == "thumbsUp") {
-            content += " 👍";
-        }
-
-        else
-            cout << "invalid emoji\n";
+        // TODO: Implement emoji support
     }
 };
 
 // ========================
 //       CHAT CLASS (BASE)
 // ========================
-class Chat
-{
+class Chat {
 protected:
     vector<string> participants;
     vector<Message> messages;
     string chatName;
-
+    
 public:
     Chat() {
-        chatName = "";
-
+        // TODO: Implement default constructor
     }
-
+    
     Chat(vector<string> users, string name) {
-        participants = users;
-        chatName = name;
+        // TODO: Implement parameterized constructor
     }
-
-    bool isParticipant(string username) const
-    {
-        for (size_t i = 0; i < participants.size(); i++)
-        {
-            if (participants[i] == username)
-                return true;
-        }
-        return false;
+    
+    void addMessage(const Message& msg) {
+        // TODO: Implement message addition
     }
-
-    void addMessage(const Message& msg)
-    {
-        messages.push_back(msg);
-    }
-
+    
     bool deleteMessage(int index, const string& username) {
-        if (index < 0 || index >= messages.size()) {
-            return false;
-        }
-
-        if (messages[index].getSender() == username) {
-            messages.erase(messages.begin() + index);
-            return true;
-        }
+        // TODO: Implement message deletion
         return false;
     }
-
+    
     virtual void displayChat() const {
-        for (const auto& msg : messages) {
-            msg.display();
-        }
+        // TODO: Implement chat display
     }
-
+    
     vector<Message> searchMessages(string keyword) const {
-        vector<Message> results;
-        for (const auto& msg : messages) {
-            if (msg.getContent().find(keyword) != string::npos) {
-                results.push_back(msg);
-            }
-        }
-        return results;
+        // TODO: Implement message search
+        return {};
     }
-
+    
     void exportToFile(const string& filename) const {
-        ofstream outFile(filename);
-        if (!outFile.is_open()) return;
-
-        outFile << "Chat: " << chatName << "\n";
-        for (const auto& msg : messages) {
-            outFile << msg.getSender() << ": " << msg.getContent() << "\n";
-        }
-        outFile.close();
+        // TODO: Implement export to file
     }
 };
 
 // ========================
 //     PRIVATE CHAT CLASS
 // ========================
-class PrivateChat : public Chat
-{
+class PrivateChat : public Chat {
 private:
     string user1;
     string user2;
-
+    
 public:
     PrivateChat(string u1, string u2) {
-        user1 = u1;
-        user2 = u2;
-
-        participants.push_back(u1);
-        participants.push_back(u2);
-
-        chatName = "Chat between " + u1 + " and " + u2;
+        // TODO: Implement constructor
     }
-
+    
     void displayChat() const override {
-        cout << "\n===== " << chatName << " =====" << endl;
-
-        for (const auto& msg : messages) {
-            msg.display();
-        }
+        // TODO: Implement private chat display
     }
-
+    
     void showTypingIndicator(const string& username) const {
-        cout << username << " is typing..." << endl;
+        // TODO: Implement typing indicator
     }
 };
 
@@ -326,91 +202,53 @@ class GroupChat : public Chat {
 private:
     vector<string> admins;
     string description;
-
+    
 public:
     GroupChat(vector<string> users, string name, string creator) {
-        participants = users;
-        participants.push_back(creator);
-        chatName = name;
-        admins.push_back(creator);
-        description = "";
+        // TODO: Implement constructor
     }
-
+    
     void addAdmin(string newAdmin) {
-        admins.push_back(newAdmin);
+        // TODO: Implement add admin
     }
-
+    
     bool removeParticipant(const string& admin, const string& userToRemove) {
-        if (!isAdmin(admin))
-            return false;
-
-        for (int i = 0; i < participants.size(); i++)
-        {
-            if (participants[i] == userToRemove)
-            {
-                participants.erase(participants.begin() + i);
-                return true;
-            }
-        }
+        // TODO: Implement remove participant
         return false;
     }
-
+    
     bool isAdmin(string username) const {
-        for (int i = 0; i < admins.size(); i++)
-        {
-            if (admins[i] == username)
-                return true;
-        }
-
+        // TODO: Implement admin check
         return false;
     }
-
+    
     bool isParticipant(string username) const {
-        for (int i = 0; i < participants.size(); i++)
-        {
-            if (participants[i] == username)
-                return true;
-        }
+        // TODO: Implement participant check
         return false;
     }
-
+    
     void setDescription(string desc) {
-        description = desc;
+        // TODO: Implement set description
     }
-
+    
     void displayChat() const override {
-        cout << "\nGroup Name: " << chatName << endl;
-        cout << "Description: " << description << endl;
-
-        cout << "\nParticipants:\n";
-        for (int i = 0; i < participants.size(); i++)
-        {
-            cout << participants[i] << endl;
-        }
-
-        cout << "\nMessages:\n";
-        for (int i = 0; i < messages.size(); i++)
-        {
-            messages[i].display();
-        }
+        // TODO: Implement group chat display
     }
-
+    
     void sendJoinRequest(const string& username) {
-        cout << username << " wants to join the group." << endl;
-
+        // TODO: Implement join request
     }
 };
 
 // ========================
 //    WHATSAPP APP CLASS
 // ========================
-class WhatsApp
-{
+class WhatsApp {
 private:
     vector<User> users;
     vector<Chat*> chats;
     int currentUserIndex;
-
+    
     int findUserIndex(string username) const {
         for (int i = 0; i < static_cast<int>(users.size()); i++) {
             if (users[i].getUsername() == username) {
@@ -420,12 +258,12 @@ private:
 
         return -1;
     }
-
+    
     bool isLoggedIn() const {
         return currentUserIndex >= 0 &&
-            currentUserIndex < static_cast<int>(users.size());
+               currentUserIndex < static_cast<int>(users.size());
     }
-
+    
     string getCurrentUsername() const {
         if (!isLoggedIn()) {
             return "";
@@ -433,10 +271,10 @@ private:
 
         return users[currentUserIndex].getUsername();
     }
-
+    
 public:
     WhatsApp() : currentUserIndex(-1) {}
-
+    
     void signUp() {
         string username;
         string password;
@@ -464,7 +302,7 @@ public:
         users.emplace_back(username, password, phoneNumber);
         cout << "Account created successfully.\n";
     }
-
+    
     void login() {
         string username;
         string password;
@@ -491,135 +329,118 @@ public:
         users[currentUserIndex].updateLastSeen();
 
         cout << "Login successful. Welcome, "
-            << getCurrentUsername() << ".\n";
+             << getCurrentUsername() << ".\n";
+    }
+    
+    void startPrivateChat() {
+        // TODO: Implement private chat creation
+    }
+    
+    void createGroup() {
+        // TODO: Implement group creation
+    }
+    
+    void viewChats() const {
+        // TODO: Implement chat viewing
+    }
+    
+    void logout() {
+        // TODO: Implement logout
     }
 
-    void startPrivateChat()
+    
+ bool sendMessage(Chat *chat, string content)
     {
-        string targetUser;
-        cout << "Enter the name of the person you want to chat with: ";
-        cin >> targetUser;
-
-        if (findUserIndex(targetUser) == -1)
+        if (!isLoggedIn())
         {
-            cout << "Error: " << targetUser << " not founud!";
-            return;
+            cout << "Make sure you login first" << endl;
+            return false;
         }
 
-        string currentUser = getCurrentUsername();
-        if (currentUser == targetUser)
+        if (chat == NULL)
         {
-            cout << "Error: You can not start a chat with yourself.";
-            return;
+            cout << "Invalid chat" << endl;
+            return false;
         }
 
-        Chat* newChat = new PrivateChat(currentUser, targetUser);
-        chats.push_back(newChat);
+        if (content == "")
+        {
+            cout << "Message cannot be empty" << endl;
+            return false;
+        }
 
-        cout << "Private chat started successfully with " << targetUser << ".";
+        string currentUsername = getCurrentUsername();
+
+        if (!chat->isParticipant(currentUsername))
+        {
+            cout << "Error: You are not a participant in this chat." << endl;
+            return false;
+        }
+
+        Message message(currentUsername, content);
+
+        chat->addMessage(message);
+
+        cout << "Message sent successfully." << endl;
+
+        return true;
     }
 
-    void createGroup()
+    void sendMessageMenu()
     {
-        string groupName;
-        cout << "Enter group name: ";
-        cin.ignore();
-        getline(cin, groupName);
+       
+        bool foundChat = false;
 
-        if (groupName.empty())
-        {
-            cout << "Error: Group name can not be empty!";
-            return;
-        }
+        string currentUsername = getCurrentUsername();
 
-        vector<string> groupParticipants;
-        string currentUser = getCurrentUsername();
-        groupParticipants.push_back(currentUser);
+        cout << "\n=== Your Available Chats ===\n";
 
-        cout << "Enter participant usernames one by one (Please type 'done' to finish): \n";
-        while (true)
-        {
-            string participantName;
-            cin >> participantName;
-
-            if (participantName == "done")
-            {
-                break;
-            }
-
-            if (participantName == getCurrentUsername())
-            {
-                cout << "You are already in the group as the creator.\n";
-                continue;
-            }
-
-            if (findUserIndex(participantName) != -1)
-            {
-                groupParticipants.push_back(participantName);
-                cout << "' " << participantName << " ' has been added to the group.\n";
-            }
-            else
-            {
-                cout << "Error: ' " << participantName << " ' not found! Try again.\n";
-            }
-        }
-
-        if (groupParticipants.size() < 2)
-        {
-            cout << "Error: A group requires at least 2 participants\n";
-            return;
-        }
-
-        Chat* newGroup = new GroupChat(groupParticipants, groupName, currentUser);
-        chats.push_back(newGroup);
-
-        cout << "Group ' " << groupName << " ' created successfully.\n";
-    }
-
-    void viewChats() const
-    {
-        if (chats.empty())
-        {
-            cout << "No chats available in the system.\n";
-            return;
-        }
-
-        string currentUser = getCurrentUsername();
-        bool foundAny = false;
-
-        cout << "\n=== Your Chats ===\n";
-
+        
         for (size_t i = 0; i < chats.size(); i++)
         {
-            if (chats[i]->isParticipant(currentUser))
+            if (chats[i]->isParticipant(currentUsername))
             {
-                cout << "Chat ID [" << i << "]:\n";
-                chats[i]->displayChat();
-
-                cout << "------------------------\n";
-                foundAny = true;
+                cout << "Chat ID [" << i << "]" << endl;
+                foundChat = true;
             }
         }
-        if (!foundAny)
+
+        if (!foundChat)
         {
-            cout << "You are not a participant in any chats yet.\n";
+            cout << "You are not a participant in any chat." << endl;
+            return;
         }
+
+        int chatIndex;
+        cout << "Enter chat ID: ";
+        cin >> chatIndex;
+
+        
+        if (chatIndex < 0 ||
+            chatIndex >= static_cast<int>(chats.size()))
+        {
+            cout << "Invalid chat ID." << endl;
+            return;
+        }
+
+      
+        if (!chats[chatIndex]->isParticipant(currentUsername))
+        {
+            cout << "You are not a participant in this chat." << endl;
+            return;
+        }
+
+      
+        cin.ignore();
+
+        string content;
+        cout << "Enter your message: ";
+        getline(cin, content);
+
+        
+        sendMessage(chats[chatIndex], content);
     }
 
-    void logout()
-    {
-        if (currentUserIndex != -1)
-        {
-            users[currentUserIndex].updateLastSeen();
-            currentUserIndex = -1;
-
-            cout << "Logged out successfully.\n";
-        }
-        else
-        {
-            cout << "Error: You are already logged out.\n";
-        }
-    }
 
     void run()
     {
@@ -640,7 +461,12 @@ public:
             }
             else
             {
-                cout << "\n1. Start Private Chat\n2. Create Group\n3. View Chats\n4. Logout\nChoice: ";
+                 cout << "\n1. Start Private Chat"
+                     << "\n2. Create Group"
+                     << "\n3. View Chats"
+                     << "\n4. Send Message"
+                     << "\n5. Logout"
+                     << "\nChoice: ";
                 int choice;
                 cin >> choice;
 
@@ -651,6 +477,8 @@ public:
                 else if (choice == 3)
                     viewChats();
                 else if (choice == 4)
+                    sendMessageMenu();
+                else if (choice == 5)
                     logout();
             }
         }
@@ -660,10 +488,8 @@ public:
 // ========================
 //          MAIN
 // ========================
-int main()
-{
+int main() {
     WhatsApp whatsapp;
     whatsapp.run();
     return 0;
 }
-
