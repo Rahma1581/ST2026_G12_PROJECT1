@@ -348,7 +348,7 @@ public:
         // TODO: Implement logout
     }
 
-    
+
  bool sendMessage(Chat *chat, string content)
     {
         if (!isLoggedIn())
@@ -365,7 +365,7 @@ public:
 
         if (content == "")
         {
-            cout << "Message cannot be empty" << endl;
+            cout << "Message cannot be empty at all" << endl;
             return false;
         }
 
