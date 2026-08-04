@@ -25,7 +25,7 @@ public:
         password = "";
         phoneNumber = "";
         status = "offline";
-        lastSeen = "";
+        lastSeen = "Never";
 
     }
 
@@ -35,7 +35,7 @@ public:
         password = pwd;
         phoneNumber = phone;
         status = "offline";
-        updateLastSeen();
+        lastSeen = "Never";
     }
 
     string getUsername() const {
@@ -82,12 +82,9 @@ public:
     bool checkPassword(string pwd) const {
       
         return pwd == password;
-
-
     }
 
     void changePassword(string newPwd) {
-       
         password = newPwd;
     }
 };
@@ -110,9 +107,9 @@ public:
    
         sender = "";
         content = "";
-        timestamp = "";
         status = "Unsent";
         replyTo = nullptr;
+        timestamp = "";
     }
 
     Message(string sndr, string cntnt) {
@@ -156,9 +153,11 @@ public:
     }
 
     void setReplyTo(Message* msg) {
-      
+    if (msg != nullptr && msg != this) {
         replyTo = msg;
     }
+
+    } 
 
     void updateTimestamp() {
        
@@ -177,13 +176,11 @@ public:
         cout << "content: " << content << endl;
         cout << "status: " << status << endl;
         cout << "TimeStamp: " << timestamp << endl;
-        if (replyTo != nullptr) {
-            cout << "reply to: " << replyTo->getSender() <<
-                " -> " << replyTo->getContent() << endl;
-
+            if (replyTo != nullptr) {
+    cout << "Reply To:\n";
+    cout << "  " << replyTo->getSender()
+         << ": " << replyTo->getContent() << endl;
         }
-
-        cout << "message: " << content << endl;
         cout << "\n----------------------------------------------\n";
     }
 
@@ -624,6 +621,99 @@ public:
         }
     }
 
+bool sendMessage(Chat *chat, string content)
+    {
+        if (!isLoggedIn())
+        {
+            cout << "Make sure you login first" << endl;
+            return false;
+        }
+
+        if (chat == NULL)
+        {
+            cout << "Invalid chat" << endl;
+            return false;
+        }
+
+        if (content == "")
+        {
+            cout << "Message cannot be empty" << endl;
+            return false;
+        }
+
+        string currentUsername = getCurrentUsername();
+
+        if (!chat->isParticipant(currentUsername))
+        {
+            cout << "Error: You are not a participant in this chat." << endl;
+            return false;
+        }
+
+        Message message(currentUsername, content);
+
+        chat->addMessage(message);
+
+        cout << "Message sent successfully." << endl;
+
+        return true;
+    }
+
+    void sendMessageMenu()
+    {
+       
+        bool foundChat = false;
+
+        string currentUsername = getCurrentUsername();
+
+        cout << "\n=== Your Available Chats ===\n";
+
+        
+        for (size_t i = 0; i < chats.size(); i++)
+        {
+            if (chats[i]->isParticipant(currentUsername))
+            {
+                cout << "Chat ID [" << i << "]" << endl;
+                foundChat = true;
+            }
+        }
+
+        if (!foundChat)
+        {
+            cout << "You are not a participant in any chat." << endl;
+            return;
+        }
+
+        int chatIndex;
+        cout << "Enter chat ID: ";
+        cin >> chatIndex;
+
+        
+        if (chatIndex < 0 ||
+            chatIndex >= static_cast<int>(chats.size()))
+        {
+            cout << "Invalid chat ID." << endl;
+            return;
+        }
+
+      
+        if (!chats[chatIndex]->isParticipant(currentUsername))
+        {
+            cout << "You are not a participant in this chat." << endl;
+            return;
+        }
+
+      
+        cin.ignore();
+
+        string content;
+        cout << "Enter your message: ";
+        getline(cin, content);
+
+        
+        sendMessage(chats[chatIndex], content);
+    }
+
+
     void run()
     {
         while (true)
@@ -643,7 +733,12 @@ public:
             }
             else
             {
-                cout << "\n1. Start Private Chat\n2. Create Group\n3. View Chats\n4. Logout\nChoice: ";
+                 cout << "\n1. Start Private Chat"
+                     << "\n2. Create Group"
+                     << "\n3. View Chats"
+                     << "\n4. Send Message"
+                     << "\n5. Logout"
+                     << "\nChoice: ";
                 int choice;
                 cin >> choice;
 
@@ -654,6 +749,8 @@ public:
                 else if (choice == 3)
                     viewChats();
                 else if (choice == 4)
+                    sendMessageMenu();
+                else if (choice == 5)
                     logout();
             }
         }
@@ -669,4 +766,3 @@ int main()
     whatsapp.run();
     return 0;
 }
-
