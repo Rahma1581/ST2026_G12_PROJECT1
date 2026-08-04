@@ -25,7 +25,7 @@ public:
         password = "";
         phoneNumber = "";
         status = "offline";
-        lastSeen = "";
+        lastSeen = "Never";
 
     }
 
@@ -35,7 +35,7 @@ public:
         password = pwd;
         phoneNumber = phone;
         status = "offline";
-        updateLastSeen();
+        lastSeen = "Never";
     }
 
     string getUsername() const {
@@ -82,12 +82,9 @@ public:
     bool checkPassword(string pwd) const {
       
         return pwd == password;
-
-
     }
 
     void changePassword(string newPwd) {
-       
         password = newPwd;
     }
 };
@@ -110,9 +107,9 @@ public:
    
         sender = "";
         content = "";
-        timestamp = "";
         status = "Unsent";
         replyTo = nullptr;
+        timestamp = "";
     }
 
     Message(string sndr, string cntnt) {
@@ -156,9 +153,11 @@ public:
     }
 
     void setReplyTo(Message* msg) {
-      
+    if (msg != nullptr && msg != this) {
         replyTo = msg;
     }
+
+    } 
 
     void updateTimestamp() {
        
@@ -177,13 +176,11 @@ public:
         cout << "content: " << content << endl;
         cout << "status: " << status << endl;
         cout << "TimeStamp: " << timestamp << endl;
-        if (replyTo != nullptr) {
-            cout << "reply to: " << replyTo->getSender() <<
-                " -> " << replyTo->getContent() << endl;
-
+            if (replyTo != nullptr) {
+    cout << "Reply To:\n";
+    cout << "  " << replyTo->getSender()
+         << ": " << replyTo->getContent() << endl;
         }
-
-        cout << "message: " << content << endl;
         cout << "\n----------------------------------------------\n";
     }
 
@@ -246,7 +243,7 @@ public:
 
     void addMessage(const Message& msg)
     {
-        message.push_back(msg);
+        messages.push_back(msg);
     }
 
     bool deleteMessage(int index, const string& username) {
